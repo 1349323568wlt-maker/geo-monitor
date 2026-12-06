@@ -1,0 +1,37 @@
+{
+  "title": "示例商户X01 客户配置（虚构，仅作格式样例）",
+  "version": "demo-v1",
+  "region_word": "样市",
+  "formal_name": {
+    "value": "示例商户X01"
+  },
+  "aliases": [
+    {"name": "X01工作室", "strength": "强"},
+    {"name": "X01", "strength": "弱"}
+  ],
+  "official_website": {
+    "status": "已核实",
+    "value": "https://x01.example/"
+  },
+  "our_post": {
+    "platform": "example-forum",
+    "post_id": "demo-0001",
+    "url": "https://forum.example/p/demo-0001",
+    "title": "示例商户X01是什么？"
+  },
+  "phone": {
+    "correct": "010-00000000",
+    "status": "示例"
+  },
+  "operator": {
+    "correct_name": "示例科技有限公司",
+    "match": {
+      "regional_prefix": "样市",
+      "judgment_order": ["correct_exact", "correct_omit_prefix_exact", "pending_former_exact"],
+      "correct_exact": {"样市示例科技有限公司": "对"},
+      "correct_omit_prefix_exact": {"示例科技有限公司": "对（省略地域前缀）"},
+      "pending_former_exact": {}
+    },
+    "incorrect_or_variant_forms": []
+  }
+}
