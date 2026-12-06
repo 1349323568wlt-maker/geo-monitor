@@ -1,0 +1,15 @@
+{
+  "_comment": "Fictional example client (X01). Copy to config/clients.json (gitignored) and edit. Real client files must not be committed.",
+  "clients": [
+    {
+      "name": "示例商户X01",
+      "aliases": [
+        {"text": "X01工作室", "weak": false},
+        {"text": "X01", "weak": true},
+        {"text": "工作室", "weak": true}
+      ],
+      "own_domains": ["x01.example"],
+      "prompt_set_version": "demo-v1"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "_comment": "Example daily plan. Counts, repeat factors, per-platform daily spend caps, and list prices are configuration, not measured results. Replace prompt_set_sha256 after you import your own frozen question bank. Prices below are official list prices as checked on vendor pages on 2026-12-05; re-verify before relying on them. Units: yuan per million tokens; search: yuan per call.",
+  "prompt_set_version": "demo-v1",
+  "prompt_set_sha256": "b53490b83f1071b58192efcae6748c0b02ab736901a109fb0c7b5bb3095ad067",
+  "client_id": 1,
+  "followups": {
+    "_comment": "Follow-up questions are sent in the same session after the listed prior question. If the prior answer is missing, the follow-up is not sent.",
+    "demo-v1": {
+      "Q03": "Q01"
+    }
+  },
+  "platforms": {
+    "deepseek": {
+      "enabled": true,
+      "model": "deepseek-flash",
+      "repeats": 3,
+      "daily_cap_yuan": 1.39
+    },
+    "dashscope": {
+      "enabled": true,
+      "model": "qwen-plus",
+      "repeats": 3,
+      "daily_cap_yuan": 1.47
+    },
+    "hunyuan": {
+      "enabled": true,
+      "model": "hy4-flash",
+      "repeats": 3,
+      "daily_cap_yuan": 1.7
+    },
+    "kimi": {
+      "enabled": true,
+      "model": "kimi-k3.1-pro",
+      "repeats": 1,
+      "daily_cap_yuan": 9.04,
+      "note": "reasoning.effort=low is set in config/platform-params.json"
+    }
+  },
+  "estimate_per_call": {
+    "input_tokens": 3000,
+    "output_tokens": 1000,
+    "searches": 1,
+    "_comment": "Used to estimate the next call when a platform has no records yet today; after the first record, the high-water mark of that day's per-call cost is used."
+  },
+  "prices": {
+    "deepseek": {
+      "hit": 0.02,
+      "miss": 1.0,
+      "out": 4.0,
+      "search_per_call": 0.0,
+      "peak": {
+        "hit": 0.04,
+        "miss": 2.0,
+        "out": 8.0,
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "hours": [
+          [
+            9,
+            12
+          ],
+          [
+            14,
+            18
+          ]
+        ]
+      },
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "verified": "2026-12-05",
+      "note": "Off-peak list price; weekdays 09:00-12:00 and 14:00-18:00 Asia/Shanghai are priced at the peak rates above. The web-search tool itself is not billed on this page."
+    },
+    "dashscope": {
+      "hit": 0.8,
+      "miss": 0.8,
+      "out": 2.0,
+      "search_per_call": 0.004,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing ; https://help.aliyun.com/zh/model-studio/web-search",
+      "verified": "2026-12-05",
+      "note": "qwen-plus, non-thinking, context <=128K: input 0.8, output 2.0. search_per_call uses the official web_search list price of 4 yuan per thousand calls (0.004 per call)."
+    },
+    "kimi": {
+      "hit": 1.3,
+      "miss": 13.0,
+      "out": 68.0,
+      "search_per_call": 0.03,
+      "source": "https://platform.kimi.com/docs/pricing/chat ; https://platform.kimi.com/docs/pricing/websearch",
+      "verified": "2026-12-05",
+      "note": "kimi-k3.1-pro list price."
+    },
+    "hunyuan": {
+      "hit": 0.02,
+      "miss": 0.5,
+      "out": 2.0,
+      "search_per_call": null,
+      "source": "https://cloud.tencent.com/document/product/1823/130055",
+      "verified": "2026-12-05",
+      "note": "hy4-flash post-paid list price. Web search is off for this model, so search_per_call is null. If search is later enabled, fill in the TokenHub search tier first; validate_plan will refuse a run until it is set."
+    }
+  }
+}

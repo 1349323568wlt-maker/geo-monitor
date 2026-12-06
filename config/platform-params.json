@@ -1,0 +1,24 @@
+{
+  "_comment": "Request parameters for official APIs. Endpoints are fixed in code; model and extra live here. extra whitelist: include, max_output_tokens, reasoning, temperature, top_p; Hunyuan Chat Completions also allows thinking.",
+  "kimi": {
+    "model": "kimi-k3.1-pro",
+    "extra": {
+      "include": ["web_search_call.action.sources"],
+      "max_output_tokens": 32768,
+      "reasoning": {"effort": "low"}
+    }
+  },
+  "dashscope": {
+    "model": "qwen-plus",
+    "extra": {}
+  },
+  "hunyuan": {
+    "model": "hy4-flash",
+    "web_search": false,
+    "web_search_basis": "The configured Hunyuan model is hy4-flash. Official TokenHub web-search support lists hy4 / hy3 and does not list hy4-flash, so web search is left off and records are stored with web_on=off. Enabling search would require a supported model and an explicit config change.",
+    "extra": {
+      "max_tokens": 4096,
+      "thinking": {"type": "disabled"}
+    }
+  }
+}
